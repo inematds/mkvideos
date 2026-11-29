@@ -5,7 +5,41 @@ Factory standalone de vídeos com imagens estáticas + motion cinematográfico.
 Geradores (`gen-*.js`) e renderizadores (`render-*.js`) que produzem reels e vídeos
 narrativos a partir de imagens IA + ffmpeg `zoompan` + faixa de áudio.
 
-Repo: https://github.com/inematds/mkvideos
+Repo: https://github.com/inematds/mkvideos · Guia: https://inematds.github.io/mkvideos/guia/
+
+> **Projeto legado (desde 29/11/2026).** O mkvideos continua funcionando e fica aqui como
+> referência: a gramática de movimento (`lib/storytree-*`) e o estudo de canais em `doc/`
+> ainda valem. Para criar vídeo hoje, use os projetos da tabela abaixo.
+
+## O que temos de novo
+
+| Se você quer… | Use hoje | No lugar de |
+|---|---|---|
+| Foto ou imagem estática virar filme, com câmera de verdade (parallax 2.5D, grain, LUT) | [pixflow](https://github.com/inematds/pixflow) · [guia](https://inematds.github.io/pixflow/) | `zoompan` do mkvideos |
+| Imagens prontas + narração virarem filme montado, sem IA de vídeo | [diretor-animacao](https://github.com/inematds/diretor-animacao) · [guia](https://inematds.github.io/diretor-animacao-guia/) | `gen-*` + `render-*` |
+| Vídeo explicativo 16:9 com o avatar do Nei, ilustrações e legenda | [explicavideos](https://github.com/inematds/explicavideos) · [guia](https://inematds.github.io/explicavideos/guia/) | DarkStory / institucional |
+| Explicativo 16:9 sem rosto e sem avatar: voz local e prints reais | [video-sem-rosto](https://github.com/inematds/video-sem-rosto) · [guia](https://inematds.github.io/video-sem-rosto/guia/) | — |
+| Reel viral 9:16 com gatilhos e acabamento de telejornal | [r7ex](https://github.com/inematds/r7ex) · [guia](https://inematds.github.io/r7ex/guia/) | CriaProf-CTA, GERTRAN |
+| Short provocativo de cards com a voz do Nei | [cardshorts](https://github.com/inematds/cardshorts) · [guia](https://inematds.github.io/cardshorts/guia/) | Paired/Decades |
+
+O que mudou desde o mkvideos:
+
+- **Imagem:** sai do Codex `image_gen` (assinatura), não do FLUX local (`inemaimg`) nem de APIs pagas.
+- **Voz:** a voz do Nei (local ou no avatar HeyGen), não as vozes genéricas do Chatterbox.
+- **Câmera:** cada imagem tem um movimento só, no mesmo sentido, e imagem com texto não passa de 1,25× de zoom.
+  Os presets `pulse_zoom` (vai e volta) e `detail_to_context_reveal` (começa em 1,28×) ficam fora dessa regra.
+- **Chamada:** todo vídeo abre pela dor ou pelo desejo de quem assiste, e passa por um crítico antes do render.
+- **Matriz/Fábrica de templates:** em desenvolvimento no branch `feat/matriz`, sem teste ponta a ponta; não está no `main`.
+
+## O processo, do início ao fim
+
+| # | Passo | Comando | Quem |
+|---|---|---|---|
+| 1 | Subir os daemons (inemaimg, Chatterbox, inemavox) | ver "Dependências externas" | 🧠 sessão |
+| 2 | Gerar as imagens e o plano de cenas de um template | `node gen-<template>.js` | ⚙️ script |
+| 3 | Validar o plano (aborta se houver erro) | automático, `lib/storytree-qa.js` | ⚙️ script |
+| 4 | Renderizar cada cena e juntar com o áudio | `node render-<template>.js` | ⚙️ script |
+| 5 | Conferir o MP4 em `output/videos/` | navegador ou `npm run ui` | 🧠 sessão |
 
 ## Templates incluídos
 
